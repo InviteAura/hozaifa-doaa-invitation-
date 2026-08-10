@@ -957,10 +957,7 @@ body.scrollable{
       Our Venue
     </div>
 
-    <div class="venue-name">
-      قاعات رويال للأفراح
-    </div>
-
+    
     <div class="divider-orn" style="margin-bottom:40px">
       <span></span>
       <i>✦</i>
@@ -1007,6 +1004,11 @@ body.scrollable{
   </div>
 
 </div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="01.Tamally Maak.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 
@@ -1081,6 +1083,15 @@ envScene.onclick = () => {
   if(opened) return;
 
   opened = true;
+
+  // PLAY MUSIC WHEN THE ENVELOPE OPENS
+  const bgMusic = document.getElementById('bgMusic');
+
+  bgMusic.volume = 0.7;
+
+  bgMusic.play().catch(error => {
+    console.log("Music could not start:", error);
+  });
 
   hint.style.opacity = '0';
 
