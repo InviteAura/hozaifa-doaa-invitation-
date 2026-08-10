@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hozaifa & Doaa — Engagement</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 *{
@@ -15,10 +15,10 @@
 }
 
 :root{
-  --gold:#c9a84c;
-  --gold-light:#e8d5a3;
-  --gold-dim:#7a6030;
-  --dark:#090603;
+  --gold:#2f6f52;
+  --gold-light:#cfe8d8;
+  --gold-dim:#4b7864;
+  --dark:#0d1a13;
   --paper:#f5efe4;
 }
 
@@ -29,7 +29,7 @@ html {
 body{
   overflow:hidden;
   background:var(--dark);
-  font-family:'Montserrat',sans-serif;
+  font-family:'Inter',sans-serif;
   color:#fff;
 }
 
@@ -47,11 +47,11 @@ body.scrollable{
   z-index: 1000;
   display: none; /* Hidden until envelope opens */
   gap: 15px;
-  background: rgba(9, 6, 3, 0.7);
+  background: rgba(13, 26, 19, 0.7);
   backdrop-filter: blur(10px);
   padding: 10px 20px;
   border-radius: 30px;
-  border: 1px solid rgba(201, 168, 76, 0.2);
+  border: 1px solid rgba(47, 111, 82, 0.25);
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
@@ -114,10 +114,12 @@ body.scrollable{
 }
 
 .overlay-title{
-  font-family:'Great Vibes',cursive;
-  color:var(--gold);
-  font-size:clamp(52px,10vw,90px);
-  text-shadow:0 0 60px rgba(201,168,76,.3);
+  font-family:'Poppins',sans-serif;
+  font-weight:300;
+  color:var(--gold-light);
+  font-size:clamp(38px,7vw,58px);
+  letter-spacing:2px;
+  text-shadow:0 0 60px rgba(47,111,82,.4);
   margin-bottom:16px;
 }
 
@@ -134,12 +136,12 @@ body.scrollable{
   padding:14px 42px;
   border:1px solid var(--gold);
   background:transparent;
-  color:var(--gold);
+  color:var(--gold-light);
   cursor:pointer;
   letter-spacing:4px;
   text-transform:uppercase;
   font-size:12px;
-  font-family:'Montserrat',sans-serif;
+  font-family:'Inter',sans-serif;
   position:relative;
   overflow:hidden;
   transition:color .4s;
@@ -156,7 +158,7 @@ body.scrollable{
 }
 
 #enterBtn:hover{
-  color:#000;
+  color:#fff;
 }
 
 #enterBtn:hover::before{
@@ -215,9 +217,9 @@ body.scrollable{
 #env-back{
   position:absolute;
   inset:0;
-  background:linear-gradient(160deg,#2b1d0d,#140c05);
+  background:linear-gradient(160deg,#132a1f,#081109);
   border-radius:10px;
-  border:1px solid rgba(201,168,76,.35);
+  border:1px solid rgba(47,111,82,.4);
   overflow:hidden;
   box-shadow:0 30px 90px rgba(0,0,0,.8);
   z-index: 1;
@@ -231,7 +233,7 @@ body.scrollable{
   left:50%;
   bottom:10px;
   transform: translateX(-50%) translateY(20px); 
-  background:linear-gradient(155deg,#fffdf8,#efe3ca);
+  background:linear-gradient(155deg,#fbfaf5,#e5ecdf);
   border-radius:6px;
   display:flex;
   flex-direction:column;
@@ -240,6 +242,7 @@ body.scrollable{
   gap:10px;
   z-index:2;
   opacity: 0; 
+  padding: 0 14px;
   transition: 
     transform 1.8s cubic-bezier(.16, 1, .3, 1) 0.8s, 
     opacity 0.8s ease 0.8s;
@@ -249,21 +252,25 @@ body.scrollable{
   content:'';
   position:absolute;
   inset:12px;
-  border:1px solid rgba(201,168,76,.3);
+  border:1px solid rgba(47,111,82,.35);
 }
 
 #env-letter h1{
-  font-family:'Great Vibes',cursive;
-  font-size:42px;
-  color:#8b6b32;
-  line-height:1;
+  font-family:'Poppins',sans-serif;
+  font-weight:300;
+  font-size:24px;
+  color:#2f6f52;
+  line-height:1.3;
+  letter-spacing:0.5px;
+  white-space:nowrap;
+  text-align:center;
 }
 
 #env-letter p{
-  font-family:'Cormorant Garamond',serif;
+  font-family:'Inter',sans-serif;
   font-size:11px;
   letter-spacing:6px;
-  color:#aa8b54;
+  color:#5c8a72;
   text-transform:uppercase;
 }
 
@@ -285,7 +292,7 @@ body.scrollable{
   position:absolute;
   inset:0;
   clip-path:polygon(0 0, 50% 50%, 0 100%);
-  background:linear-gradient(140deg,#201408,#0e0904);
+  background:linear-gradient(140deg,#0f2118,#050b07);
   opacity:.9;
 }
 
@@ -293,7 +300,7 @@ body.scrollable{
   position:absolute;
   inset:0;
   clip-path:polygon(100% 0, 50% 50%, 100% 100%);
-  background:linear-gradient(220deg,#201408,#0e0904);
+  background:linear-gradient(220deg,#0f2118,#050b07);
   opacity:.9;
 }
 
@@ -301,7 +308,7 @@ body.scrollable{
   position:absolute;
   inset:0;
   clip-path:polygon(0 100%, 50% 45%, 100% 100%);
-  background:linear-gradient(180deg,#3a2712,#1f1409);
+  background:linear-gradient(180deg,#1c3c2c,#0d1a13);
   border-bottom-left-radius:10px;
   border-bottom-right-radius:10px;
 }
@@ -313,7 +320,7 @@ body.scrollable{
   left:-1px;
   width:362px;
   height:170px;
-  background:linear-gradient(170deg,#3b2712,#1c1208);
+  background:linear-gradient(170deg,#1e4030,#0b1710);
   clip-path:polygon(0 0,100% 0,50% 100%);
   transform-origin:top center;
   transition: transform 1.4s cubic-bezier(.4, 0, .2, 1), z-index 0s 0.7s;
@@ -335,15 +342,15 @@ body.scrollable{
   width:44px;
   height:44px;
   border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,#f2d88e,#b68b2f);
+  background:radial-gradient(circle at 30% 30%,#dff0e4,#5f9c7a);
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#3b2206;
+  color:#0d1a13;
   font-size:18px;
   z-index:5;
   box-shadow:
-    0 0 20px rgba(201,168,76,.4),
+    0 0 20px rgba(47,111,82,.4),
     inset 0 2px 5px rgba(255,255,255,.3);
   transition:opacity 0.4s ease;
 }
@@ -369,7 +376,7 @@ body.scrollable{
   flex-wrap:wrap;
   gap:60px;
   padding:80px 40px;
-  background:radial-gradient(ellipse 80% 70% at 50% 50%,#1e160e 0%,var(--dark) 100%);
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,#132a1f 0%,var(--dark) 100%);
   position:relative;
 }
 
@@ -392,35 +399,37 @@ body.scrollable{
   font-size:10px;
   letter-spacing:6px;
   text-transform:uppercase;
-  color:var(--gold);
+  color:var(--gold-light);
   opacity:.7;
   margin-bottom:16px;
 }
 
 .names{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(64px,12vw,100px);
-  color:var(--gold);
-  line-height:1;
-  text-shadow:0 0 80px rgba(201,168,76,.2);
+  font-family:'Poppins',sans-serif;
+  font-weight:200;
+  font-size:clamp(48px,9vw,76px);
+  color:var(--gold-light);
+  line-height:1.15;
+  letter-spacing:1px;
+  text-shadow:0 0 80px rgba(47,111,82,.3);
 }
 
 .amp{
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:.55em;
-  opacity:.8;
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  font-size:.5em;
+  opacity:.7;
 }
 
 .event-label{
-  font-family:'Cormorant Garamond',serif;
-  font-size:16px;
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  font-size:14px;
   letter-spacing:5px;
   text-transform:uppercase;
   color:var(--gold-light);
   opacity:.6;
   margin-top:10px;
-  font-style:italic;
 }
 
 .divider-orn{
@@ -450,16 +459,16 @@ body.scrollable{
 
 .date-badge{
   display:inline-block;
-  border:1px solid rgba(201,168,76,.3);
+  border:1px solid rgba(47,111,82,.4);
   padding:14px 32px;
   margin-bottom:24px;
 }
 
 .date-badge .date-num{
-  font-family:'Cormorant Garamond',serif;
-  font-size:42px;
+  font-family:'Poppins',sans-serif;
   font-weight:300;
-  color:var(--gold);
+  font-size:38px;
+  color:var(--gold-light);
   line-height:1;
 }
 
@@ -487,10 +496,10 @@ body.scrollable{
 }
 
 .cd-num{
-  font-family:'Cormorant Garamond',serif;
-  font-size:42px;
+  font-family:'Poppins',sans-serif;
   font-weight:300;
-  color:var(--gold);
+  font-size:38px;
+  color:var(--gold-light);
   line-height:1;
 }
 
@@ -503,8 +512,9 @@ body.scrollable{
 }
 
 .cd-sep{
-  font-family:'Cormorant Garamond',serif;
-  font-size:36px;
+  font-family:'Poppins',sans-serif;
+  font-weight:200;
+  font-size:32px;
   color:var(--gold-dim);
   opacity:.4;
   align-self:flex-start;
@@ -517,7 +527,7 @@ body.scrollable{
   padding:120px 30px;
   text-align:center;
   position:relative;
-  background:linear-gradient(var(--dark),#100c06,var(--dark));
+  background:linear-gradient(var(--dark),#0e1912,var(--dark));
 }
 
 #fatiha::before,
@@ -543,27 +553,26 @@ body.scrollable{
   font-size:10px;
   letter-spacing:6px;
   text-transform:uppercase;
-  color:var(--gold);
+  color:var(--gold-light);
   opacity:.6;
   margin-bottom:14px;
 }
 
 .fatiha-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(28px,6vw,48px);
+  font-family:'Poppins',sans-serif;
   font-weight:300;
+  font-size:clamp(24px,5vw,40px);
   color:var(--gold-light);
   margin-bottom:6px;
-  font-style:italic;
 }
 
 .fatiha-arabic{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(22px,4vw,36px);
-  color:var(--gold);
+  font-family:'Inter',sans-serif;
+  font-size:clamp(20px,3.5vw,30px);
+  color:var(--gold-light);
   direction:rtl;
   margin-bottom:40px;
-  text-shadow:0 0 40px rgba(201,168,76,.2);
+  text-shadow:0 0 40px rgba(47,111,82,.25);
 }
 
 .fatiha-container {
@@ -576,15 +585,36 @@ body.scrollable{
   margin: 50px auto;
 }
 
+.fatiha-photo-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 340px;
+  padding: 12px;
+  border: 1px solid rgba(47,111,82,0.3);
+  border-radius: 4px;
+  background: rgba(47,111,82,0.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.fatiha-photo-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+  background: #0f2118;
+}
+
 .fatiha-card{
   flex: 0 1 300px;
   display:inline-flex;
   flex-direction:column;
   align-items:center;
-  border:1px solid rgba(201,168,76,.25);
+  border:1px solid rgba(47,111,82,.25);
   padding:40px 30px;
   position:relative;
-  background: rgba(201,168,76,0.03);
+  background: rgba(47,111,82,0.03);
 }
 
 .fatiha-card::before, .fatiha-card::after {
@@ -610,17 +640,17 @@ body.scrollable{
 }
 
 .fatiha-date{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(60px,8vw,90px);
-  font-weight:300;
-  color:var(--gold);
+  font-family:'Poppins',sans-serif;
+  font-weight:200;
+  font-size:clamp(56px,7vw,80px);
+  color:var(--gold-light);
   line-height:0.8;
 }
 
 .fatiha-month{
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
+  font-family:'Inter',sans-serif;
   font-weight:300;
+  font-size:18px;
   color:var(--gold-light);
   letter-spacing:4px;
   margin-top:15px;
@@ -628,9 +658,9 @@ body.scrollable{
 }
 
 .fatiha-note{
-  font-family:'Cormorant Garamond',serif;
+  font-family:'Inter',sans-serif;
+  font-weight:300;
   font-size:15px;
-  font-style:italic;
   color:var(--gold-dim);
   margin-top:18px;
   opacity:.8;
@@ -642,7 +672,7 @@ body.scrollable{
   padding:120px 30px;
   text-align:center;
   position:relative;
-  background:linear-gradient(var(--dark),#0f0b07,var(--dark));
+  background:linear-gradient(var(--dark),#0c1611,var(--dark));
 }
 
 #location::before{
@@ -659,23 +689,23 @@ body.scrollable{
   font-size:10px;
   letter-spacing:6px;
   text-transform:uppercase;
-  color:var(--gold);
+  color:var(--gold-light);
   opacity:.6;
   margin-bottom:12px;
 }
 
 .sec-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(32px,6vw,52px);
+  font-family:'Poppins',sans-serif;
   font-weight:300;
+  font-size:clamp(28px,5vw,44px);
   color:var(--gold-light);
   margin-bottom:10px;
 }
 
 .venue-name{
-  font-family:'Cormorant Garamond',serif;
+  font-family:'Inter',sans-serif;
+  font-weight:300;
   font-size:18px;
-  font-style:italic;
   color:var(--gold-dim);
   margin-bottom:40px;
 }
@@ -688,7 +718,7 @@ body.scrollable{
   overflow:hidden;
   position:relative;
   box-shadow:
-    0 0 0 1px rgba(201,168,76,.2),
+    0 0 0 1px rgba(47,111,82,.25),
     0 30px 80px rgba(0,0,0,.5);
 }
 
@@ -696,7 +726,7 @@ body.scrollable{
   content:'';
   position:absolute;
   inset:0;
-  border:1px solid rgba(201,168,76,.2);
+  border:1px solid rgba(47,111,82,.25);
   z-index:2;
   pointer-events:none;
 }
@@ -706,7 +736,7 @@ body.scrollable{
   height:380px;
   border:0;
   display:block;
-  filter:grayscale(.3) sepia(.2);
+  filter:grayscale(.2) sepia(.1) hue-rotate(60deg);
 }
 
 .mapBtn{
@@ -715,11 +745,11 @@ body.scrollable{
   gap:10px;
   padding:15px 44px;
   border:1px solid var(--gold);
-  color:var(--gold);
+  color:var(--gold-light);
   text-decoration:none;
-  font-family:'Montserrat',sans-serif;
+  font-family:'Inter',sans-serif;
   font-size:11px;
-  font-weight:300;
+  font-weight:400;
   letter-spacing:4px;
   text-transform:uppercase;
   cursor:pointer;
@@ -745,7 +775,7 @@ body.scrollable{
 }
 
 .mapBtn:hover{
-  color:#000;
+  color:#fff;
 }
 
 .mapBtn:hover::before{
@@ -760,9 +790,11 @@ body.scrollable{
 }
 
 .footer-names{
-  font-family:'Great Vibes',cursive;
-  font-size:42px;
+  font-family:'Poppins',sans-serif;
+  font-weight:200;
+  font-size:34px;
   color:var(--gold-dim);
+  letter-spacing:1px;
 }
 
 .footer-sub{
@@ -866,6 +898,7 @@ body.scrollable{
       <div id="countdown"></div>
 
     </div>
+
   </div>
 
   <!-- FATIHA -->
@@ -894,11 +927,17 @@ body.scrollable{
 
     <div class="fatiha-container">
 
+        <div class="fatiha-photo-wrap">
+          <img src="photo.jpg"
+               alt="Hozaifa & Doaa"
+               onerror="this.src='https://placehold.co/340x425/0f2118/cfe8d8?text=♡'">
+        </div>
+
         <div class="fatiha-card">
-          <div class="fatiha-day">Tuesday</div>
-          <div class="fatiha-date">7</div>
+          <div class="fatiha-day">Saturday</div>
+          <div class="fatiha-date">15</div>
           <div class="fatiha-month">
-            July &nbsp;·&nbsp; 2026
+            August &nbsp;·&nbsp; 2026
           </div>
         </div>
     </div>
@@ -930,13 +969,13 @@ body.scrollable{
 
     <div class="map-wrap">
       <iframe
-        src="https://maps.google.com/maps?q=30.1185186,31.3581914&z=16&output=embed"
+        src="https://maps.google.com/maps?q=31.1460049,31.4754068&z=16&output=embed"
         allowfullscreen
         loading="lazy">
       </iframe>
     </div>
 
-    <a href="https://maps.app.goo.gl/tqFv5usSpEN3RZQ26"
+    <a href="https://www.google.com/maps/place/31%C2%B008'45.6%22N+31%C2%B028'31.5%22E/@31.1460049,31.4754068,17z"
        target="_blank"
        rel="noopener"
        class="mapBtn">
@@ -976,10 +1015,10 @@ body.scrollable{
 const pc = document.getElementById('particles');
 
 const cls = [
-  '#c9a84c',
-  '#e8d5a3',
-  '#c4607a',
-  '#f0b8c8',
+  '#2f6f52',
+  '#cfe8d8',
+  '#7fae94',
+  '#a8d5bb',
   '#ffffff'
 ];
 
