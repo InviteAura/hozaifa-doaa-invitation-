@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hozaifa & Doaa — Engagement</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --gold:#c9a84c;
+  --gold-light:#e8d5a3;
+  --gold-dim:#7a6030;
+  --dark:#090603;
+  --paper:#f5efe4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  overflow:hidden;
+  background:var(--dark);
+  font-family:'Montserrat',sans-serif;
+  color:#fff;
+}
+
+body.scrollable{
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+/* ───────── NAVIGATION ───────── */
+
+#nav-bar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: none; /* Hidden until envelope opens */
+  gap: 15px;
+  background: rgba(9, 6, 3, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#nav-bar a {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  font-weight: 300;
+}
+
+#nav-bar a:hover {
+  color: var(--gold);
+}
+
+/* ───────── PARTICLES ───────── */
+
+#particles{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.particle{
+  position:absolute;
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  opacity:0;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(110vh) rotate(0deg);
+    opacity:0;
+  }
+  10%{ opacity:1; }
+  90%{ opacity:.7; }
+
+  100%{
+    transform:translateY(-10vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* ───────── INTRO ───────── */
+
+#overlay{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:var(--dark);
+}
+
+.overlay-title{
+  font-family:'Great Vibes',cursive;
+  color:var(--gold);
+  font-size:clamp(52px,10vw,90px);
+  text-shadow:0 0 60px rgba(201,168,76,.3);
+  margin-bottom:16px;
+}
+
+.overlay-sub{
+  color:var(--gold-light);
+  letter-spacing:6px;
+  text-transform:uppercase;
+  font-size:12px;
+  opacity:.7;
+  margin-bottom:40px;
+}
+
+#enterBtn{
+  padding:14px 42px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  cursor:pointer;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:12px;
+  font-family:'Montserrat',sans-serif;
+  position:relative;
+  overflow:hidden;
+  transition:color .4s;
+}
+
+#enterBtn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--gold);
+  transform:translateX(-101%);
+  transition:transform .4s;
+  z-index:-1;
+}
+
+#enterBtn:hover{
+  color:#000;
+}
+
+#enterBtn:hover::before{
+  transform:translateX(0);
+}
+
+/* ───────── ENVELOPE SCENE ───────── */
+
+#scene2{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:var(--dark);
+}
+
+.scene2-hint{
+  color:var(--gold-dim);
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:12px;
+  margin-bottom:48px;
+  animation:pulse 2s infinite;
+  transition:opacity .4s;
+}
+
+@keyframes pulse{
+  0%,100%{ opacity:.3; }
+  50%{ opacity:1; }
+}
+
+/* ───────── FIXED ENVELOPE ───────── */
+
+#env-scene{
+  position:relative;
+  width:360px;
+  height:340px;
+  perspective:2600px;
+  cursor:pointer;
+}
+
+#env-envelope{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:360px;
+  height:230px;
+  z-index:1;
+  transform-style: preserve-3d;
+}
+
+/* BACK */
+#env-back{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(160deg,#2b1d0d,#140c05);
+  border-radius:10px;
+  border:1px solid rgba(201,168,76,.35);
+  overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.8);
+  z-index: 1;
+}
+
+/* LETTER - HIDDEN INITIALLY */
+#env-letter{
+  position:absolute;
+  width:270px;
+  height:185px;
+  left:50%;
+  bottom:10px;
+  transform: translateX(-50%) translateY(20px); 
+  background:linear-gradient(155deg,#fffdf8,#efe3ca);
+  border-radius:6px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  z-index:2;
+  opacity: 0; 
+  transition: 
+    transform 1.8s cubic-bezier(.16, 1, .3, 1) 0.8s, 
+    opacity 0.8s ease 0.8s;
+}
+
+#env-letter::before{
+  content:'';
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(201,168,76,.3);
+}
+
+#env-letter h1{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+  color:#8b6b32;
+  line-height:1;
+}
+
+#env-letter p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;
+  letter-spacing:6px;
+  color:#aa8b54;
+  text-transform:uppercase;
+}
+
+/* POP UP ANIMATION */
+#env-scene.open #env-letter {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-190px);
+}
+
+/* FRONT POCKET */
+#env-front{
+  position:absolute;
+  inset: 0;
+  z-index:3;
+  pointer-events: none;
+}
+
+.env-fold-left {
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0, 50% 50%, 0 100%);
+  background:linear-gradient(140deg,#201408,#0e0904);
+  opacity:.9;
+}
+
+.env-fold-right {
+  position:absolute;
+  inset:0;
+  clip-path:polygon(100% 0, 50% 50%, 100% 100%);
+  background:linear-gradient(220deg,#201408,#0e0904);
+  opacity:.9;
+}
+
+.env-fold-bottom {
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 100%, 50% 45%, 100% 100%);
+  background:linear-gradient(180deg,#3a2712,#1f1409);
+  border-bottom-left-radius:10px;
+  border-bottom-right-radius:10px;
+}
+
+/* FLAP */
+#env-flap{
+  position:absolute;
+  top:-1px;
+  left:-1px;
+  width:362px;
+  height:170px;
+  background:linear-gradient(170deg,#3b2712,#1c1208);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition: transform 1.4s cubic-bezier(.4, 0, .2, 1), z-index 0s 0.7s;
+  z-index:4;
+  transform-style:preserve-3d;
+}
+
+#env-scene.open #env-flap{
+  transform:rotateX(-180deg);
+  z-index: 1;
+}
+
+/* SEAL */
+#env-seal{
+  position:absolute;
+  left:50%;
+  top:95px;
+  transform:translateX(-50%);
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#f2d88e,#b68b2f);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#3b2206;
+  font-size:18px;
+  z-index:5;
+  box-shadow:
+    0 0 20px rgba(201,168,76,.4),
+    inset 0 2px 5px rgba(255,255,255,.3);
+  transition:opacity 0.4s ease;
+}
+
+#env-scene.open #env-seal{
+  opacity:0;
+}
+
+/* ───────── MAIN PAGE ───────── */
+
+#page{
+  display:none;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:60px;
+  padding:80px 40px;
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,#1e160e 0%,var(--dark) 100%);
+  position:relative;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+}
+
+.hero-text{
+  text-align:center;
+  max-width:440px;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:.7;
+  margin-bottom:16px;
+}
+
+.names{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(64px,12vw,100px);
+  color:var(--gold);
+  line-height:1;
+  text-shadow:0 0 80px rgba(201,168,76,.2);
+}
+
+.amp{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:.55em;
+  opacity:.8;
+}
+
+.event-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  opacity:.6;
+  margin-top:10px;
+  font-style:italic;
+}
+
+.divider-orn{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  justify-content:center;
+  margin:28px 0;
+}
+
+.divider-orn span{
+  flex:1;
+  height:1px;
+  max-width:80px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim));
+}
+
+.divider-orn span:last-child{
+  background:linear-gradient(90deg,var(--gold-dim),transparent);
+}
+
+.divider-orn i{
+  color:var(--gold);
+  font-size:16px;
+  font-style:normal;
+}
+
+.date-badge{
+  display:inline-block;
+  border:1px solid rgba(201,168,76,.3);
+  padding:14px 32px;
+  margin-bottom:24px;
+}
+
+.date-badge .date-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:300;
+  color:var(--gold);
+  line-height:1;
+}
+
+.date-badge .date-month{
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  opacity:.6;
+  margin-top:4px;
+}
+
+#countdown{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.cd-block{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:60px;
+}
+
+.cd-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:300;
+  color:var(--gold);
+  line-height:1;
+}
+
+.cd-label{
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gold-dim);
+  margin-top:4px;
+}
+
+.cd-sep{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;
+  color:var(--gold-dim);
+  opacity:.4;
+  align-self:flex-start;
+  padding-top:4px;
+}
+
+/* FATIHA */
+
+#fatiha{
+  padding:120px 30px;
+  text-align:center;
+  position:relative;
+  background:linear-gradient(var(--dark),#100c06,var(--dark));
+}
+
+#fatiha::before,
+#fatiha::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+}
+
+#fatiha::before{ top:0; }
+#fatiha::after{ bottom:0; }
+
+.fatiha-icon{
+  font-size:48px;
+  margin-bottom:20px;
+  display:block;
+}
+
+.fatiha-eyebrow{
+  font-size:10px;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:.6;
+  margin-bottom:14px;
+}
+
+.fatiha-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,6vw,48px);
+  font-weight:300;
+  color:var(--gold-light);
+  margin-bottom:6px;
+  font-style:italic;
+}
+
+.fatiha-arabic{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,4vw,36px);
+  color:var(--gold);
+  direction:rtl;
+  margin-bottom:40px;
+  text-shadow:0 0 40px rgba(201,168,76,.2);
+}
+
+.fatiha-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 50px auto;
+}
+
+.fatiha-card{
+  flex: 0 1 300px;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  border:1px solid rgba(201,168,76,.25);
+  padding:40px 30px;
+  position:relative;
+  background: rgba(201,168,76,0.03);
+}
+
+.fatiha-card::before, .fatiha-card::after {
+  content:'✦';
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--dark);
+  padding:0 10px;
+  color:var(--gold);
+  font-size:14px;
+}
+
+.fatiha-card::before { top:-12px; }
+.fatiha-card::after { bottom:-12px; }
+
+.fatiha-day{
+  font-size:10px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:var(--gold-dim);
+  margin-bottom:18px;
+}
+
+.fatiha-date{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(60px,8vw,90px);
+  font-weight:300;
+  color:var(--gold);
+  line-height:0.8;
+}
+
+.fatiha-month{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  font-weight:300;
+  color:var(--gold-light);
+  letter-spacing:4px;
+  margin-top:15px;
+  opacity:.8;
+}
+
+.fatiha-note{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;
+  font-style:italic;
+  color:var(--gold-dim);
+  margin-top:18px;
+  opacity:.8;
+}
+
+/* LOCATION */
+
+#location{
+  padding:120px 30px;
+  text-align:center;
+  position:relative;
+  background:linear-gradient(var(--dark),#0f0b07,var(--dark));
+}
+
+#location::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+}
+
+.sec-eyebrow{
+  font-size:10px;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:.6;
+  margin-bottom:12px;
+}
+
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,6vw,52px);
+  font-weight:300;
+  color:var(--gold-light);
+  margin-bottom:10px;
+}
+
+.venue-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  font-style:italic;
+  color:var(--gold-dim);
+  margin-bottom:40px;
+}
+
+.map-wrap{
+  width:90%;
+  max-width:720px;
+  margin:0 auto 36px;
+  border-radius:4px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,.2),
+    0 30px 80px rgba(0,0,0,.5);
+}
+
+.map-wrap::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(201,168,76,.2);
+  z-index:2;
+  pointer-events:none;
+}
+
+.map-wrap iframe{
+  width:100%;
+  height:380px;
+  border:0;
+  display:block;
+  filter:grayscale(.3) sepia(.2);
+}
+
+.mapBtn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 44px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  text-decoration:none;
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  font-weight:300;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:color .4s;
+  position:relative;
+  overflow:hidden;
+  background:transparent;
+  z-index:1;
+}
+
+.mapBtn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--gold);
+  transform:translateX(-101%);
+  transition:transform .4s;
+  z-index:0;
+}
+.mapBtn span{
+  position:relative;
+  z-index:2;
+}
+
+.mapBtn:hover{
+  color:#000;
+}
+
+.mapBtn:hover::before{
+  transform:translateX(0);
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  padding:50px 20px;
+}
+
+.footer-names{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+  color:var(--gold-dim);
+}
+
+.footer-sub{
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--gold-dim);
+  opacity:.4;
+  margin-top:8px;
+  text-transform:uppercase;
+}
+</style>
+</head>
+
+<body>
+
+<nav id="nav-bar">
+  <a href="#fatiha">قرايه الفاتحه</a>
+  <a href="#location">Location</a>
+</nav>
+
+<div id="particles"></div>
+
+<!-- INTRO -->
+
+<div id="overlay">
+  <div class="overlay-title">You're Invited</div>
+  <div class="overlay-sub">A Celebration of Love</div>
+  <button id="enterBtn">Open Invitation</button>
+</div>
+
+<!-- ENVELOPE -->
+
+<div id="scene2">
+
+  <div class="scene2-hint" id="hint">
+    Tap to Open
+  </div>
+
+  <div id="env-scene">
+
+    <div id="env-envelope">
+  
+      <div id="env-back"></div>
+  
+      <div id="env-letter">
+        <h1>Hozaifa &amp; Doaa</h1>
+        <p>Engagement</p>
+      </div>
+  
+      <div id="env-front">
+        <div class="env-fold-left"></div>
+        <div class="env-fold-right"></div>
+        <div class="env-fold-bottom"></div>
+      </div>
+  
+      <div id="env-flap"></div>
+  
+      <div id="env-seal">✦</div>
+  
+    </div>
+  
+  </div>
+
+</div>
+
+<!-- MAIN PAGE -->
+
+<div id="page">
+
+  <div class="hero">
+
+    <div class="hero-text">
+
+      <div class="eyebrow">
+        With joy we invite you to celebrate
+      </div>
+
+      <div class="names">
+        Hozaifa<br>
+        <span class="amp">&amp;</span><br>
+        Doaa
+      </div>
+
+      <div class="event-label">
+        Engagement Celebration
+      </div>
+
+      <div class="divider-orn">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+
+      <div class="date-badge">
+        <div class="date-num">15</div>
+        <div class="date-month">
+          August &nbsp;·&nbsp; 2026
+        </div>
+      </div>
+
+      <div id="countdown"></div>
+
+    </div>
+  </div>
+
+  <!-- FATIHA -->
+
+  <div id="fatiha">
+
+    <span class="fatiha-icon">🤲</span>
+
+    <div class="fatiha-eyebrow">
+      Alhamdulillah, Al-Fatiha was recited on
+    </div>
+
+    <div class="fatiha-title">
+      Our Al-Fatiha Ceremony
+    </div>
+
+    <div class="fatiha-note">
+      الحمد لله تمت قراءة الفاتحة
+    </div>
+
+    <div class="divider-orn" style="max-width:300px;margin:0 auto 20px">
+      <span></span>
+      <i>✦</i>
+      <span></span>
+    </div>
+
+    <div class="fatiha-container">
+
+        <div class="fatiha-card">
+          <div class="fatiha-day">Tuesday</div>
+          <div class="fatiha-date">7</div>
+          <div class="fatiha-month">
+            July &nbsp;·&nbsp; 2026
+          </div>
+        </div>
+    </div>
+
+
+  </div>
+
+  <!-- LOCATION -->
+
+  <div id="location">
+
+    <div class="sec-eyebrow">
+      Join us at
+    </div>
+
+    <div class="sec-title">
+      Our Venue
+    </div>
+
+    <div class="venue-name">
+      قاعات رويال للأفراح
+    </div>
+
+    <div class="divider-orn" style="margin-bottom:40px">
+      <span></span>
+      <i>✦</i>
+      <span></span>
+    </div>
+
+    <div class="map-wrap">
+      <iframe
+        src="https://maps.google.com/maps?q=30.1185186,31.3581914&z=16&output=embed"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <a href="https://maps.app.goo.gl/tqFv5usSpEN3RZQ26"
+       target="_blank"
+       rel="noopener"
+       class="mapBtn">
+
+       <span>✦ &nbsp; Open in Google Maps</span>
+
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+
+    <div class="divider-orn" style="max-width:300px;margin:0 auto 24px">
+      <span></span>
+      <i>✦</i>
+      <span></span>
+    </div>
+
+    <div class="footer-names">
+      Hozaifa &amp; Doaa
+    </div>
+
+    <div class="footer-sub">
+      15 · 08 · 2026 &nbsp;·&nbsp; With Love
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* PARTICLES */
+
+const pc = document.getElementById('particles');
+
+const cls = [
+  '#c9a84c',
+  '#e8d5a3',
+  '#c4607a',
+  '#f0b8c8',
+  '#ffffff'
+];
+
+function mkParticle(){
+
+  const p = document.createElement('div');
+
+  p.className = 'particle';
+
+  const s = 2 + Math.random()*4;
+  const d = 8 + Math.random()*10;
+
+  p.style.cssText = `
+    width:${s}px;
+    height:${s}px;
+    left:${Math.random()*100}%;
+    background:${cls[0|Math.random()*cls.length]};
+    animation-duration:${d}s;
+  `;
+
+  pc.appendChild(p);
+
+  setTimeout(()=>p.remove(), d*1000);
+}
+
+for(let i=0;i<35;i++) mkParticle();
+
+setInterval(mkParticle,600);
+
+/* FLOW */
+
+const overlay  = document.getElementById('overlay');
+const scene2   = document.getElementById('scene2');
+const envScene = document.getElementById('env-scene');
+const hint     = document.getElementById('hint');
+const page     = document.getElementById('page');
+const navBar   = document.getElementById('nav-bar');
+
+let opened = false;
+
+/* ENTER */
+
+document.getElementById('enterBtn').onclick = () => {
+
+  overlay.style.transition = 'opacity .8s';
+  overlay.style.opacity = '0';
+
+  setTimeout(()=>{
+
+    overlay.style.display='none';
+    scene2.style.display='flex';
+
+  },800);
+};
+
+/* OPEN ENVELOPE */
+
+envScene.onclick = () => {
+
+  if(opened) return;
+
+  opened = true;
+
+  hint.style.opacity = '0';
+
+  envScene.classList.add('open');
+
+  setTimeout(()=>{
+
+    scene2.style.transition = 'opacity .8s';
+    scene2.style.opacity = '0';
+
+    setTimeout(()=>{
+
+      scene2.style.display = 'none';
+
+      page.style.display = 'block';
+      navBar.style.display = 'flex'; // Show navigation bar
+
+      document.body.classList.add('scrollable');
+
+      startCountdown();
+
+    },800);
+
+  },3200);
+};
+
+/* COUNTDOWN */
+
+function startCountdown(){
+
+  const target = new Date('2026-08-15T18:00:00').getTime();
+
+  const el = document.getElementById('countdown');
+
+  function tick(){
+
+    const diff = target - Date.now();
+
+    if(diff <= 0){
+
+      el.innerHTML = `
+        <div class="cd-block">
+          <div class="cd-num">🎉</div>
+        </div>
+      `;
+
+      return;
+    }
+
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor(diff%86400000/3600000);
+    const m = Math.floor(diff%3600000/60000);
+    const s = Math.floor(diff%60000/1000);
+
+    const pad = n => String(n).padStart(2,'0');
+
+    el.innerHTML = `
+      <div class="cd-block">
+        <div class="cd-num">${pad(d)}</div>
+        <div class="cd-label">Days</div>
+      </div>
+
+      <div class="cd-sep">:</div>
+
+      <div class="cd-block">
+        <div class="cd-num">${pad(h)}</div>
+        <div class="cd-label">Hours</div>
+      </div>
+
+      <div class="cd-sep">:</div>
+
+      <div class="cd-block">
+        <div class="cd-num">${pad(m)}</div>
+        <div class="cd-label">Mins</div>
+      </div>
+
+      <div class="cd-sep">:</div>
+
+      <div class="cd-block">
+        <div class="cd-num">${pad(s)}</div>
+        <div class="cd-label">Secs</div>
+      </div>
+    `;
+  }
+
+  tick();
+
+  setInterval(tick,1000);
+}
+
+</script>
+
+</body>
+</html>
